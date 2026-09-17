@@ -1,0 +1,332 @@
+/* ============================================================
+   BuildRush — Canvas Themes & Typography
+   ============================================================
+   This stylesheet defines CSS custom properties for canvas themes,
+   typography presets, smooth transitions, and typography application.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. Default Fallback Custom Properties
+   ------------------------------------------------------------ */
+:root {
+    /* Fallback Typography Tokens (Default: Modern) */
+    --canvas-heading-font: 'Space Grotesk', sans-serif;
+    --canvas-body-font: 'Inter', sans-serif;
+    --canvas-heading-weight: 700;
+    --canvas-body-weight: 400;
+    --canvas-heading-spacing: -0.02em;
+
+    /* Fallback Theme Tokens (Default: Ocean) */
+    --theme-bg: #f0f7ff;
+    --theme-bg-secondary: #e1edf8;
+    --theme-surface: #ffffff;
+    --theme-surface-hover: #f5faff;
+    --theme-primary: #0077cc;
+    --theme-primary-light: #4da3e0;
+    --theme-primary-dark: #005a99;
+    --theme-secondary: #00bcd4;
+    --theme-accent: #00e5ff;
+    --theme-text: #1a2a3a;
+    --theme-text-secondary: #4a6a8a;
+    --theme-text-muted: #7a9aba;
+    --theme-heading: #0a1a2a;
+    --theme-border: #d0e0f0;
+    --theme-shadow: rgba(0, 119, 204, 0.1);
+    --theme-gradient: linear-gradient(135deg, #0077cc, #00bcd4);
+    --theme-gradient-subtle: linear-gradient(135deg, #e1f0ff, #e0f7fa);
+    --theme-hero-bg: linear-gradient(135deg, #0a1628 0%, #0d2847 50%, #0a3d62 100%);
+    --theme-hero-text: #ffffff;
+    --theme-card-bg: #ffffff;
+    --theme-card-border: #d0e0f0;
+    --theme-card-shadow: 0 4px 20px rgba(0, 119, 204, 0.08);
+    --theme-btn-bg: #0077cc;
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover: #005a99;
+    --theme-footer-bg: #0a1628;
+    --theme-footer-text: #b0c4de;
+    --theme-radius: 12px;
+    --theme-radius-sm: 8px;
+    --theme-radius-lg: 20px;
+}
+
+/* ------------------------------------------------------------
+   2. Typography Preset Classes
+   ------------------------------------------------------------ */
+.typography-modern,
+[data-typography="modern"] {
+    --canvas-heading-font: 'Space Grotesk', sans-serif;
+    --canvas-body-font: 'Inter', sans-serif;
+    --canvas-heading-weight: 700;
+    --canvas-body-weight: 400;
+    --canvas-heading-spacing: -0.02em;
+}
+
+.typography-bold,
+[data-typography="bold"] {
+    --canvas-heading-font: 'Bebas Neue', cursive;
+    --canvas-body-font: 'Roboto', sans-serif;
+    --canvas-heading-weight: 400;
+    --canvas-body-weight: 400;
+    --canvas-heading-spacing: 0.05em;
+}
+
+.typography-futuristic,
+[data-typography="futuristic"] {
+    --canvas-heading-font: 'Orbitron', sans-serif;
+    --canvas-body-font: 'Space Grotesk', sans-serif;
+    --canvas-heading-weight: 700;
+    --canvas-body-weight: 400;
+    --canvas-heading-spacing: 0.08em;
+}
+
+.typography-elegant,
+[data-typography="elegant"] {
+    --canvas-heading-font: 'Playfair Display', serif;
+    --canvas-body-font: 'Lato', sans-serif;
+    --canvas-heading-weight: 700;
+    --canvas-body-weight: 400;
+    --canvas-heading-spacing: 0;
+}
+
+/* ------------------------------------------------------------
+   3. Theme Preset Classes & Attributes
+   ------------------------------------------------------------ */
+.theme-ocean,
+[data-theme="ocean"] {
+    --theme-bg: #f0f7ff;
+    --theme-bg-secondary: #e1edf8;
+    --theme-surface: #ffffff;
+    --theme-surface-hover: #f5faff;
+    --theme-primary: #0077cc;
+    --theme-primary-light: #4da3e0;
+    --theme-primary-dark: #005a99;
+    --theme-secondary: #00bcd4;
+    --theme-accent: #00e5ff;
+    --theme-text: #1a2a3a;
+    --theme-text-secondary: #4a6a8a;
+    --theme-text-muted: #7a9aba;
+    --theme-heading: #0a1a2a;
+    --theme-border: #d0e0f0;
+    --theme-shadow: rgba(0, 119, 204, 0.1);
+    --theme-gradient: linear-gradient(135deg, #0077cc, #00bcd4);
+    --theme-gradient-subtle: linear-gradient(135deg, #e1f0ff, #e0f7fa);
+    --theme-hero-bg: linear-gradient(135deg, #0a1628 0%, #0d2847 50%, #0a3d62 100%);
+    --theme-hero-text: #ffffff;
+    --theme-card-bg: #ffffff;
+    --theme-card-border: #d0e0f0;
+    --theme-card-shadow: 0 4px 20px rgba(0, 119, 204, 0.08);
+    --theme-btn-bg: #0077cc;
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover: #005a99;
+    --theme-footer-bg: #0a1628;
+    --theme-footer-text: #b0c4de;
+    --theme-radius: 12px;
+    --theme-radius-sm: 8px;
+    --theme-radius-lg: 20px;
+}
+
+.theme-neon,
+[data-theme="neon"] {
+    --theme-bg: #0a0015;
+    --theme-bg-secondary: #120025;
+    --theme-surface: #1a0030;
+    --theme-surface-hover: #220040;
+    --theme-primary: #bf00ff;
+    --theme-primary-light: #d94dff;
+    --theme-primary-dark: #8f00bf;
+    --theme-secondary: #ff0080;
+    --theme-accent: #00ffff;
+    --theme-text: #e8d5f5;
+    --theme-text-secondary: #b89dd0;
+    --theme-text-muted: #8866aa;
+    --theme-heading: #ffffff;
+    --theme-border: #3a1060;
+    --theme-shadow: rgba(191, 0, 255, 0.2);
+    --theme-gradient: linear-gradient(135deg, #bf00ff, #ff0080);
+    --theme-gradient-subtle: linear-gradient(135deg, #1a0030, #200040);
+    --theme-hero-bg: linear-gradient(135deg, #0a0015 0%, #1a0040 40%, #2d004d 70%, #0a0015 100%);
+    --theme-hero-text: #ffffff;
+    --theme-card-bg: rgba(26, 0, 48, 0.8);
+    --theme-card-border: #3a1060;
+    --theme-card-shadow: 0 4px 30px rgba(191, 0, 255, 0.15);
+    --theme-btn-bg: linear-gradient(135deg, #bf00ff, #ff0080);
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover: #d94dff;
+    --theme-footer-bg: #05000a;
+    --theme-footer-text: #8866aa;
+    --theme-radius: 16px;
+    --theme-radius-sm: 10px;
+    --theme-radius-lg: 24px;
+}
+
+.theme-midnight,
+[data-theme="midnight"] {
+    --theme-bg: #0c0c0c;
+    --theme-bg-secondary: #141414;
+    --theme-surface: #1c1c1c;
+    --theme-surface-hover: #252525;
+    --theme-primary: #6c63ff;
+    --theme-primary-light: #8b84ff;
+    --theme-primary-dark: #5046cc;
+    --theme-secondary: #f5a623;
+    --theme-accent: #00d4aa;
+    --theme-text: #e0e0e0;
+    --theme-text-secondary: #a0a0a0;
+    --theme-text-muted: #666666;
+    --theme-heading: #ffffff;
+    --theme-border: #2a2a2a;
+    --theme-shadow: rgba(108, 99, 255, 0.1);
+    --theme-gradient: linear-gradient(135deg, #6c63ff, #f5a623);
+    --theme-gradient-subtle: linear-gradient(135deg, #141414, #1c1c1c);
+    --theme-hero-bg: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    --theme-hero-text: #ffffff;
+    --theme-card-bg: #1c1c1c;
+    --theme-card-border: #2a2a2a;
+    --theme-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    --theme-btn-bg: #6c63ff;
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover: #5046cc;
+    --theme-footer-bg: #050505;
+    --theme-footer-text: #666666;
+    --theme-radius: 10px;
+    --theme-radius-sm: 6px;
+    --theme-radius-lg: 16px;
+}
+
+.theme-cyber,
+[data-theme="cyber"] {
+    --theme-bg: #000a00;
+    --theme-bg-secondary: #001a00;
+    --theme-surface: #002200;
+    --theme-surface-hover: #003300;
+    --theme-primary: #00ff88;
+    --theme-primary-light: #33ffaa;
+    --theme-primary-dark: #00cc66;
+    --theme-secondary: #00ccff;
+    --theme-accent: #ffcc00;
+    --theme-text: #c0f0c0;
+    --theme-text-secondary: #80c080;
+    --theme-text-muted: #408040;
+    --theme-heading: #00ff88;
+    --theme-border: #004400;
+    --theme-shadow: rgba(0, 255, 136, 0.1);
+    --theme-gradient: linear-gradient(135deg, #00ff88, #00ccff);
+    --theme-gradient-subtle: linear-gradient(135deg, #001a00, #002200);
+    --theme-hero-bg: linear-gradient(135deg, #000a00 0%, #001a10 50%, #00200a 100%);
+    --theme-hero-text: #00ff88;
+    --theme-card-bg: rgba(0, 34, 0, 0.8);
+    --theme-card-border: #004400;
+    --theme-card-shadow: 0 4px 20px rgba(0, 255, 136, 0.08);
+    --theme-btn-bg: #00ff88;
+    --theme-btn-text: #000a00;
+    --theme-btn-hover: #00cc66;
+    --theme-footer-bg: #000500;
+    --theme-footer-text: #408040;
+    --theme-radius: 4px;
+    --theme-radius-sm: 2px;
+    --theme-radius-lg: 8px;
+}
+
+.theme-sunset,
+[data-theme="sunset"] {
+    --theme-bg: #1a0a00;
+    --theme-bg-secondary: #241005;
+    --theme-surface: #2e1508;
+    --theme-surface-hover: #3a1c0c;
+    --theme-primary: #ff6b35;
+    --theme-primary-light: #ff8f66;
+    --theme-primary-dark: #cc5528;
+    --theme-secondary: #ff1493;
+    --theme-accent: #ffd700;
+    --theme-text: #f5e0d0;
+    --theme-text-secondary: #d0aa90;
+    --theme-text-muted: #9a7060;
+    --theme-heading: #ffffff;
+    --theme-border: #4a2010;
+    --theme-shadow: rgba(255, 107, 53, 0.15);
+    --theme-gradient: linear-gradient(135deg, #ff6b35, #ff1493);
+    --theme-gradient-subtle: linear-gradient(135deg, #241005, #2e1508);
+    --theme-hero-bg: linear-gradient(135deg, #1a0a00 0%, #3a1005 30%, #4a0a20 70%, #1a0a00 100%);
+    --theme-hero-text: #ffffff;
+    --theme-card-bg: rgba(46, 21, 8, 0.9);
+    --theme-card-border: #4a2010;
+    --theme-card-shadow: 0 4px 20px rgba(255, 107, 53, 0.12);
+    --theme-btn-bg: linear-gradient(135deg, #ff6b35, #ff1493);
+    --theme-btn-text: #ffffff;
+    --theme-btn-hover: #ff8f66;
+    --theme-footer-bg: #0d0500;
+    --theme-footer-text: #9a7060;
+    --theme-radius: 14px;
+    --theme-radius-sm: 8px;
+    --theme-radius-lg: 22px;
+}
+
+/* ------------------------------------------------------------
+   4. Canvas Base Styles & Typography Application
+   ------------------------------------------------------------ */
+.canvas-content {
+    font-family: var(--canvas-body-font);
+    font-weight: var(--canvas-body-weight);
+    color: var(--theme-text);
+    background-color: var(--theme-bg);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Headings use heading font and heading weight */
+.canvas-content h1,
+.canvas-content h2,
+.canvas-content h3,
+.canvas-content h4 {
+    font-family: var(--canvas-heading-font);
+    font-weight: var(--canvas-heading-weight);
+    letter-spacing: var(--canvas-heading-spacing, normal);
+    color: var(--theme-heading);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.canvas-content h5,
+.canvas-content h6 {
+    font-family: var(--canvas-heading-font);
+    font-weight: var(--canvas-heading-weight);
+    letter-spacing: var(--canvas-heading-spacing, normal);
+    color: var(--theme-heading);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Body text uses body font and body weight */
+.canvas-content p,
+.canvas-content span,
+.canvas-content li,
+.canvas-content td {
+    font-family: var(--canvas-body-font);
+    font-weight: var(--canvas-body-weight);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.canvas-content th,
+.canvas-content a,
+.canvas-content label,
+.canvas-content input,
+.canvas-content textarea,
+.canvas-content button {
+    font-family: var(--canvas-body-font);
+    font-weight: var(--canvas-body-weight);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* ------------------------------------------------------------
+   5. Theme Transition Animation Class
+   ------------------------------------------------------------ */
+.theme-transitioning {
+    transition: all 0.4s ease;
+}
+
+.theme-transitioning,
+.theme-transitioning * {
+    transition: background-color 0.4s ease,
+                color 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease,
+                fill 0.4s ease,
+                stroke 0.4s ease !important;
+}
