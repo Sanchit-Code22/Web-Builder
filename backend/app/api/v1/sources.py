@@ -1,6 +1,8 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.db.session import get_db
+from app.db.models import Source
+from app.connectors.registry import connector_registry
 from app.schemas.source import SourcesResponse, SourceItem
 
 router = APIRouter()
@@ -10,57 +12,41 @@ router = APIRouter()
 def list_sources(db: Session = Depends(get_db)):
     """
     List verified BIS data sources with sync status and provenance.
+    Queries database and reflects connector registry status.
     """
-    sources = [
-        SourceItem(
-            id="src-bis-gov",
-            name="Bureau of Indian Standards Official Portal",
-            base_url="https://www.bis.gov.in/",
-            source_type="services",
-            description="Central BIS portal with QCO notifications, Scheme manuals, and compulsory certification lists.",
-            last_synced_at=None,
-            sync_status="idle",
-            documents_count=120
-        ),
-        SourceItem(
-            id="src-standards-bis",
-            name="BIS Standards Portal (Know Your Standards)",
-            base_url="https://standards.bis.gov.in/",
-            source_type="standards",
-            description="Indian Standards database, amendments, status, and committee catalogs.",
-            last_synced_at=None,
-            sync_status="idle",
-            documents_count=85
-        ),
-        SourceItem(
-            id="src-manakonline",
-            name="Manakonline e-BIS Portal",
-            base_url="https://www.manakonline.in/",
-            source_type="services",
-            description="Online licensing, Scheme-I certification, and manufacturer compliance portal.",
-            last_synced_at=None,
-            sync_status="idle",
-            documents_count=45
-        ),
-        SourceItem(
-            id="src-crsbis",
-            name="Compulsory Registration Scheme (CRS) Portal",
-            base_url="https://www.crsbis.in/",
-            source_type="crs",
-            description="MeitY and MNRE electronic product registration, recognized test labs, and CRO orders.",
-            last_synced_at=None,
-            sync_status="idle",
-            documents_count=70
-        ),
-        SourceItem(
-            id="src-lims",
-            name="Laboratory Information Management System (LIMS)",
-            base_url="https://lims.bis.gov.in/",
-            source_type="lims",
-            description="BIS recognized laboratories, testing scope, test fees, and sampling facilities.",
-            last_synced_at=None,
-            sync_status="idle",
-            documents_count=30
+    db_sources = db.query(Source).all()
+    source_map = {s.name: s for s in db_sources}
+
+    items = []
+    for c_info in connector_registry.list_connectors():
+        db_s = source_map.get(c_info["name"])
+        items.append(
+            SourceItem(
+                id=c_info["source_id"],
+                name=c_info["name"],
+                base_url=c_info["base_url"],
+                source_type=c_info["source_type"],
+                description=f"Official connector for {c_info['name']}",
+                last_synced_at=db_s.last_synced_at if db_s else None,
+                sync_status=db_s.sync_status if db_s else c_info["status"],
+                documents_count=db_s.documents_count if db_s else 0
+            )
         )
-    ]
-    return SourcesResponse(sources=sources)
+
+    # If database has additional verified sources, include them
+    for s in db_sources:
+        if not any(item.name == s.name for item in items):
+            items.append(
+                SourceItem(
+                    id=s.id,
+                    name=s.name,
+                    base_url=s.base_url,
+                    source_type=s.source_type,
+                    description=s.description,
+                    last_synced_at=s.last_synced_at,
+                    sync_status=s.sync_status,
+                    documents_count=s.documents_count
+                )
+            )
+
+    return SourcesResponse(sources=items)

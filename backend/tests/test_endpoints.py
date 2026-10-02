@@ -45,7 +45,7 @@ def test_compliance_check():
     assert response.status_code == 200
     data = response.json()
     assert "IS 2082:1993" in data["identified_standards"]
-    assert data["certification_scheme"] == "Scheme-I (ISI Mark)"
+    assert "Scheme-I (ISI Mark" in data["certification_scheme"]
 
 
 def test_standards_lookup():

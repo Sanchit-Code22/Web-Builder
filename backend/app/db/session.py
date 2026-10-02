@@ -9,7 +9,8 @@ Base = declarative_base()
 
 def get_engine():
     if settings.USE_SQLITE_FALLBACK:
-        db_path = os.path.abspath(settings.SQLITE_DB_PATH)
+        backend_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        db_path = os.path.join(backend_root, settings.SQLITE_DB_PATH)
         sqlite_url = f"sqlite:///{db_path}"
         logger.info(f"Connecting to SQLite database: {sqlite_url}")
         return create_engine(
