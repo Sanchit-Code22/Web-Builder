@@ -1,1 +1,30 @@
+# Environment and Secrets
+.env
+.env.local
+*.env
+
+# Python
+venv/
+backend/venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.db
+*.sqlite3
+
+# Node / Next.js
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+build/
+dist/
+
+# System and IDE
+.DS_Store
+.vscode/
+.idea/
 .vercel
