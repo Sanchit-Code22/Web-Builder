@@ -125,9 +125,46 @@ class GroundedDeterministicLLMClient(BaseLLMClient):
         analysis: Dict[str, Any],
         confidence: str,
     ) -> ChatResponse:
+        # Case 0: Greeting
+        if analysis.get("category") == "greeting":
+
+            return ChatResponse(
+                answer=(
+                    "Hi! Hello! How may I help you today?\n\n"
+                    "Welcome to the **Bureau of Indian Standards (BIS) Regulatory Guidance Desk**. I can assist you with:\n"
+                    "• **Indian Standards (IS):** Finding the standard specification for your product (e.g. Electric Geysers, Toys, Laptops, Cement)\n"
+                    "• **Quality Control Orders (QCOs):** Checking mandatory compliance deadlines and gazette notifications\n"
+                    "• **Licensing Guidance:** Step-by-step application procedures for Scheme-I (ISI Mark), Scheme-II (CRS), and Foreign Manufacturers (FMCS)\n"
+                    "• **Testing & Labs:** Product testing clauses, sampling rules, and recognized NABL laboratories\n\n"
+                    "Please enter your product name or regulatory question to get started!"
+                ),
+                citations=[
+                    Citation(
+                        title="Bureau of Indian Standards Official Portal",
+                        url="https://www.bis.gov.in/",
+                        section="National Standards Advisory",
+                        source_date="Current",
+                        relevance="Central Regulatory Authority"
+                    )
+                ],
+                identified_standards=[],
+                potential_qcos=[],
+                next_steps=[
+                    "Tell me your product name (e.g. Electric Geyser, Baby Toys, Laptop)",
+                    "Specify if you manufacture in India (Scheme-I) or import from abroad (FMCS)"
+                ],
+                confidence="high",
+                follow_up_questions=[
+                    "Which standard applies to electric storage geysers?",
+                    "Are toys under mandatory BIS certification in India?",
+                    "How to apply for ISI Mark under Scheme-I on Manakonline?"
+                ]
+            )
+
         # Case 1: Out-of-domain or Insufficient Evidence
         if not evidence or confidence == "insufficient_evidence":
             return ChatResponse(
+
                 answer=(
                     "I could not locate sufficient official regulatory evidence in the verified BIS database for your query. "
                     "Please note that an absence of search results does not mean your product is exempt from certification. "

@@ -49,7 +49,29 @@ class RAGEngine:
         if category_override:
             filters["product_category"] = category_override
 
-        # Step 2: Handle Out-of-Domain queries immediately
+        # Step 2: Handle Greetings and Out-of-Domain queries immediately
+        if analysis.category == "greeting":
+            return {
+                "query": query,
+                "analysis": {
+                    "category": "greeting",
+                    "is_exact_lookup": False,
+                    "extracted_is_numbers": [],
+                },
+                "evidence": [],
+                "citations": [
+                    {
+                        "title": "Bureau of Indian Standards Official Portal",
+                        "url": "https://www.bis.gov.in/",
+                        "section": "General Advisory",
+                        "source_date": "Current",
+                        "relevance": "Official Central Authority"
+                    }
+                ],
+                "confidence": "high",
+                "message": "Greeting inquiry."
+            }
+
         if analysis.category == "out_of_domain":
             return {
                 "query": query,
@@ -58,6 +80,7 @@ class RAGEngine:
                     "is_exact_lookup": False,
                     "extracted_is_numbers": [],
                 },
+
                 "evidence": [],
                 "citations": [],
                 "confidence": "insufficient_evidence",

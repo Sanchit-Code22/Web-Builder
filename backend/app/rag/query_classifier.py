@@ -68,9 +68,23 @@ class QueryClassifier:
                 is_exact_lookup=True
             )
 
-        # 2. Check for out-of-domain queries
+        # 2. Check for conversational greetings
+        greeting_words = {"hi", "hello", "hey", "namaste", "namaskar", "good morning", "good afternoon", "good evening", "how are you", "help"}
+        cleaned_no_punct = q_lower.strip("?.,!;:\"'()[]{}")
+        if cleaned_no_punct in greeting_words or any(q_lower.startswith(g) for g in ["hi ", "hello ", "hey ", "namaste "]):
+            return QueryAnalysis(
+                raw_query=query,
+                category="greeting",
+                extracted_is_numbers=[],
+                expanded_terms=[],
+                filters={},
+                is_exact_lookup=False
+            )
+
+        # 3. Check for out-of-domain queries
         for pat in OUT_OF_DOMAIN_PATTERNS:
             if re.search(pat, q_lower):
+
                 return QueryAnalysis(
                     raw_query=query,
                     category="out_of_domain",

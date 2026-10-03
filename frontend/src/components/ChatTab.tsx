@@ -29,10 +29,10 @@ export const ChatTab: React.FC = () => {
       id: "msg-welcome",
       sender: "copilot",
       content:
-        "Welcome to the **Bureau of Indian Standards (BIS) Regulatory Guidance Desk**.\n\nI can assist Indian manufacturers, importers, MSMEs, and consumers in identifying applicable Indian Standards (IS), Quality Control Orders (QCOs), certification schemes (Scheme-I ISI Mark, Scheme-II CRS, FMCS), and laboratory testing procedures.\n\nPlease type your product name or regulatory inquiry below.",
+        "Hi! Hello! How may I help you today?\n\nWelcome to the **Bureau of Indian Standards (BIS) Regulatory Guidance Desk**. I can assist you with:\n• Identifying the applicable Indian Standard (IS) for your product\n• Verifying whether a Quality Control Order (QCO) is legally mandatory\n• Step-by-step guidance for Scheme-I (ISI Mark), Scheme-II (CRS), or Foreign Manufacturer (FMCS) licensing\n• Product testing guidelines and recognized NABL laboratories\n\nPlease enter your product name or regulatory question below to get started.",
       responsePayload: {
         answer:
-          "Welcome to the Bureau of Indian Standards (BIS) Regulatory Guidance Desk. I can assist Indian manufacturers, importers, MSMEs, and consumers in identifying applicable Indian Standards (IS), Quality Control Orders (QCOs), certification schemes (Scheme-I ISI Mark, Scheme-II CRS, FMCS), and laboratory testing procedures.",
+          "Hi! Hello! How may I help you today? Welcome to the Bureau of Indian Standards (BIS) Regulatory Guidance Desk.",
         citations: [
           {
             title: "Bureau of Indian Standards Official Portal",
@@ -58,6 +58,7 @@ export const ChatTab: React.FC = () => {
       timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
     },
   ]);
+
 
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -181,10 +182,10 @@ export const ChatTab: React.FC = () => {
               className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
             >
               <div
-                className={`max-w-3xl rounded-xl p-4 sm:p-5 space-y-3.5 text-sm leading-relaxed ${
+                className={`${
                   isUser
-                    ? "bg-blue-950 text-white rounded-tr-none shadow-sm"
-                    : "bg-white border-l-4 border-l-orange-600 border-y border-r border-slate-200 text-slate-800 rounded-tl-none shadow-sm"
+                    ? "max-w-2xl bg-blue-900 text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm text-sm"
+                    : "max-w-3xl bg-white border-l-4 border-l-orange-600 border-y border-r border-slate-200 text-slate-800 rounded-xl rounded-tl-none shadow-sm p-4 sm:p-5 space-y-3.5 text-sm leading-relaxed"
                 }`}
               >
                 {/* Official Response Header */}
@@ -206,9 +207,16 @@ export const ChatTab: React.FC = () => {
                 )}
 
                 {/* Message Content */}
-                <div className="text-slate-800 whitespace-pre-wrap leading-relaxed">
+                <div className={`whitespace-pre-wrap leading-relaxed ${isUser ? "text-white font-medium" : "text-slate-800"}`}>
                   {m.content}
                 </div>
+
+                {isUser && (
+                  <div className="text-[10px] text-blue-200/80 text-right mt-1 font-medium">
+                    {m.timestamp}
+                  </div>
+                )}
+
 
                 {/* Standards & QCO Summary Cards */}
                 {payload && (payload.identified_standards.length > 0 || payload.potential_qcos.length > 0) && (
