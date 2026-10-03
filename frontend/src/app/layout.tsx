@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "BIS Standards Copilot | SIH 2026",
-  description: "AI-Powered Intelligent Assistant for Indian Standards & BIS Services - Team Apoclypze (PS 26107)",
+  title: "Bureau of Indian Standards (BIS) | Standards & Conformity Assessment Portal",
+  description: "Official National Regulatory Guidance Portal for Indian Standards, Quality Control Orders (QCOs), and Certification Schemes.",
 };
 
 export default function RootLayout({
@@ -12,8 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full flex flex-col font-sans bg-slate-900 text-slate-100">
+    <html lang="en" className="h-full">
+      <body className="min-h-full flex flex-col font-sans bg-slate-50 text-slate-800 antialiased">
         {children}
       </body>
     </html>

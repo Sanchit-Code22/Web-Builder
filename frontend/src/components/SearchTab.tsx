@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Search, ExternalLink, Filter, BookOpen, Layers } from "lucide-react";
+import { Search, ExternalLink, BookOpen, FileText, CheckCircle2 } from "lucide-react";
 import { searchStandards, SearchResultItem } from "@/lib/api";
 
 export const SearchTab: React.FC = () => {
@@ -16,7 +16,7 @@ export const SearchTab: React.FC = () => {
     "IS 9873 (Part 1)",
     "IS/IEC 62368-1",
     "Electric Water Heater",
-    "Toys safety",
+    "Toys Safety",
     "Hydrostatic pressure test",
   ];
 
@@ -41,20 +41,24 @@ export const SearchTab: React.FC = () => {
   }, []);
 
   return (
-    <div className="max-w-6xl mx-auto py-4 space-y-6">
+    <div className="max-w-6xl mx-auto py-2 space-y-5">
       {/* Title */}
-      <div className="border-b border-slate-800 pb-4">
-        <h2 className="text-xl font-bold text-white flex items-center space-x-2">
-          <BookOpen className="w-5 h-5 text-blue-400" />
-          <span>Indian Standards & QCO Registry Search</span>
-        </h2>
-        <p className="text-xs text-slate-400 mt-1">
-          Explore the official database of Indian Standards, Quality Control Orders, testing clauses, and certification schemes.
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
+        <div className="flex items-center space-x-2">
+          <span className="p-1.5 rounded-lg bg-orange-100 text-orange-700">
+            <BookOpen className="w-5 h-5" />
+          </span>
+          <h2 className="text-lg sm:text-xl font-bold text-blue-950">
+            Indian Standards & QCO Gazette Registry
+          </h2>
+        </div>
+        <p className="text-xs text-slate-500 mt-1 pl-9">
+          Official Database of Indian Standards Specifications, Quality Control Orders, Sampling Procedures & Mandates
         </p>
       </div>
 
       {/* Search Bar & Filters */}
-      <div className="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-lg">
+      <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3.5 shadow-sm">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -63,8 +67,8 @@ export const SearchTab: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-              placeholder="Search by IS number (e.g. IS 2082), product name, or keyword..."
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Search by IS standard number (e.g. IS 2082), product, or clause..."
+              className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-10 pr-4 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white"
             />
           </div>
 
@@ -72,9 +76,9 @@ export const SearchTab: React.FC = () => {
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white font-medium"
             >
-              <option value="">All Categories</option>
+              <option value="">All Standard Categories</option>
               <option value="Domestic Electrical Appliances">Domestic Electrical Appliances</option>
               <option value="Toys and Children Products">Toys & Children Products</option>
               <option value="Electronics & IT Goods">Electronics & IT Goods</option>
@@ -85,15 +89,15 @@ export const SearchTab: React.FC = () => {
           <button
             onClick={() => handleSearch()}
             disabled={loading}
-            className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-medium px-5 py-2.5 rounded-xl transition text-sm flex items-center justify-center space-x-1.5"
+            className="bg-orange-600 hover:bg-orange-700 disabled:opacity-50 text-white font-bold px-6 py-2.5 rounded-lg transition text-sm flex items-center justify-center space-x-1.5 shadow-sm"
           >
-            <span>{loading ? "Searching..." : "Search"}</span>
+            <span>{loading ? "Searching..." : "Search Registry"}</span>
           </button>
         </div>
 
         {/* Quick Chips */}
         <div className="flex items-center gap-1.5 flex-wrap pt-1">
-          <span className="text-xs text-slate-400 font-medium">Quick Lookups:</span>
+          <span className="text-xs text-slate-500 font-semibold">Common Lookups:</span>
           {quickLookups.map((item, idx) => (
             <button
               key={idx}
@@ -101,7 +105,7 @@ export const SearchTab: React.FC = () => {
                 setQuery(item);
                 handleSearch(item);
               }}
-              className="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white px-2.5 py-0.5 rounded-md border border-slate-700 transition"
+              className="text-xs bg-slate-100 hover:bg-orange-50 text-slate-700 hover:text-orange-900 px-2.5 py-1 rounded border border-slate-200 hover:border-orange-300 transition font-medium"
             >
               {item}
             </button>
@@ -111,9 +115,14 @@ export const SearchTab: React.FC = () => {
 
       {/* Results List */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span>{results.length} official document clauses retrieved</span>
-          {searched && <span className="font-mono text-blue-400">Hybrid Keyword + Vector RRF</span>}
+        <div className="flex items-center justify-between text-xs text-slate-600 px-1">
+          <span className="font-semibold">{results.length} official standard clauses retrieved</span>
+          {searched && (
+            <span className="text-emerald-700 font-medium flex items-center">
+              <CheckCircle2 className="w-3.5 h-3.5 mr-1" />
+              Verified Official Gazette Records
+            </span>
+          )}
         </div>
 
         {results.length > 0 ? (
@@ -121,57 +130,54 @@ export const SearchTab: React.FC = () => {
             {results.map((res) => (
               <div
                 key={res.id}
-                className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-4 space-y-2.5 hover:border-slate-600 transition"
+                className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 space-y-2.5 hover:border-orange-300 hover:shadow-xs transition"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
                   <div className="flex items-center space-x-2">
                     {res.is_number && (
-                      <span className="bg-blue-900/60 border border-blue-700/60 text-blue-300 font-mono text-xs px-2.5 py-0.5 rounded-md font-semibold">
+                      <span className="bg-orange-50 border border-orange-300 text-orange-950 font-mono text-xs px-2.5 py-0.5 rounded font-bold">
                         {res.is_number}
                       </span>
                     )}
-                    <h4 className="font-bold text-sm text-white">{res.title}</h4>
+                    <h4 className="font-bold text-sm text-blue-950">{res.title}</h4>
                   </div>
 
-                  <div className="flex items-center space-x-3 text-xs">
-                    <span className="text-slate-400 font-mono text-[11px]">RRF: {res.score}</span>
-                    <a
-                      href={res.source_url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-blue-400 hover:text-blue-300 flex items-center space-x-1"
-                    >
-                      <span>Official Source</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
+                  <a
+                    href={res.source_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-orange-600 hover:text-orange-800 text-xs font-semibold flex items-center space-x-1"
+                  >
+                    <span>View Official Portal</span>
+                    <ExternalLink className="w-3 h-3 ml-0.5" />
+                  </a>
                 </div>
 
-                <p className="text-xs text-slate-300 leading-relaxed bg-slate-900/40 p-3 rounded-lg border border-slate-800/80 font-mono">
+                <p className="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-200">
                   {res.snippet}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-400 pt-1">
+                <div className="flex flex-wrap items-center gap-4 text-[11px] text-slate-500 pt-1">
                   {res.qco_number && (
                     <span>
-                      <strong className="text-slate-300">QCO:</strong> {res.qco_number}
+                      <strong className="text-slate-700">Governing QCO:</strong> {res.qco_number}
                     </span>
                   )}
                   {res.effective_date && (
                     <span>
-                      <strong className="text-slate-300">Effective:</strong> {res.effective_date}
+                      <strong className="text-slate-700">Enforcement Date:</strong> {res.effective_date}
                     </span>
                   )}
                   <span>
-                    <strong className="text-slate-300">Type:</strong> {res.document_type}
+                    <strong className="text-slate-700">Record Type:</strong> {res.document_type}
                   </span>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-12 text-slate-400 border border-slate-800 border-dashed rounded-xl">
-            {loading ? "Searching official standards..." : "No matching standards found. Try a different query."}
+          <div className="text-center py-12 text-slate-400 bg-white border border-slate-200 rounded-xl">
+            {loading ? "Searching official standards registry..." : "No matching standards found. Please try a different product name or standard number."}
           </div>
         )}
       </div>

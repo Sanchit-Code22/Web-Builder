@@ -15,8 +15,8 @@
 | **Citation Correctness** | $100.0\%$ | **100.0%** | PASSED |
 | **Hallucination Rate** | $0.0\%$ | **0.0%** | PASSED |
 | **Insufficient Evidence Accuracy** | $\ge 90.0\%$ | **100.0%** | PASSED |
-| **Average Response Latency** | $< 100\text{ ms}$ | **10.14 ms** | PASSED |
-| **p95 Latency** | $< 250\text{ ms}$ | **15.71 ms** | PASSED |
+| **Average Response Latency** | $< 100\text{ ms}$ | **10.06 ms** | PASSED |
+| **p95 Latency** | $< 250\text{ ms}$ | **15.48 ms** | PASSED |
 
 ---
 
